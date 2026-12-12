@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 기반 실기 코칭 교수법 특강 실습용 핸드아웃</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #0284c7;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --success: #16a34a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 20px 16px 60px;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
+    color: #fff;
+    padding: 28px 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .roadmap-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .roadmap-item .part {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .roadmap-item .title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 4px 0;
+  }
+  .roadmap-item .desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 1.05rem;
+    color: #0f172a;
+  }
+  .prompt-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fcfdff;
+  }
+  .prompt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .step-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--primary);
+  }
+  .copy-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: #1d4ed8; }
+  .copy-btn.copied { background: var(--success); }
+  .prompt-box {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    white-space: pre-wrap;
+    margin: 0 0 12px;
+    color: #0f172a;
+  }
+  .checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: #334155;
+  }
+  .checklist label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    background: #f1f5f9;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .tip-box {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    margin-top: 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .info-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .info-card h3 { margin-top: 0; color: var(--primary); }
+  ul.clean {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.92rem;
+  }
+  ul.clean li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin-top: 10px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .principle-card {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.88rem;
+  }
+  .principle-card strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">전임교수 대상 교수법 특강 · 현장 실습 & 교과 설계 가이드</div>
+    <h1>AI 기반 실기 코칭 교수법 특강 실습용 핸드아웃</h1>
+    <p>촬영부터 피드백까지: ChatGPT로 직접 만드는 실습 지도 도구 | 경남정보대학교 치위생과 김지영</p>
+  </header>
+
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="part">1부 관점 전환</div>
+      <div class="title">연습 파트너 원칙</div>
+      <p class="desc">AI는 채점자가 아니며 최종 판단은 교수가 수행</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="part">2부 바이브코딩</div>
+      <div class="title">점심메뉴 앱 3단계</div>
+      <p class="desc">조건 선택 → 판단 → 안내 구조를 말로 설계</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="part">3부 실전 사례</div>
+      <div class="title">DentiCoach & 확장</div>
+      <p class="desc">촬영 표준화 · 수업 전중후 · 타 교과목 루브릭 확장</p>
+    </div>
+    <div class="roadmap-item">
+      <div class="part">4부 수행분석</div>
+      <div class="title">루브릭 & 4대 원칙</div>
+      <p class="desc">동작 단위 기준 · 피드백 3요소 · 정확도 검증 · 형성평가 우선</p>
+    </div>
+  </div>
+
+  <!-- 1. 바이브코딩 실습 -->
+  <section>
+    <h2>1. 바이브코딩 실습: 점심메뉴 추천 앱 만들기 (2부)</h2>
+    <p style="font-size:0.93rem; margin-top:0;">바이브코딩은 <strong>말로 설명하기 → AI가 만들기 → 확인하고 다시 말하기</strong>의 3단계로 진행됩니다. 누구나 아는 '점심메뉴'로 연습하지만, 핵심 구조(조건 선택 → 판단 → 결과 안내)는 3부의 실기 코칭 앱과 동일합니다.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="step-title">1단계: 기본 앱 만들기</span>
+        <button class="copy-btn" onclick="copyText('p1', this)">프롬프트 복사</button>
+      </div>
+      <div class="prompt-box" id="p1">점심메뉴 고민하는 사람들을 위한 앱을 만들어줘. 선택할 수 있는 음식메뉴들을 준비하고 룰렛을 돌려서 무작위로 선택되도록 하는 앱이야. 이 앱의 특징은 파이챠트처럼 생긴 룰렛이 실제로 돌아가는 애니매이션이 구현되어야 하고 룰렛은 서서히 속도가 줄어 들면서 특정 메뉴에서 멈추도록 해야해. 이때 역삼각형의 꼭지점이 메뉴를 정확히 가리키도록 해줘. 음식의 이름은 각 파이의 가운데에 배치되어야 해. 그리고 음식 목록을 추가할 수 있는 인터페이스를 만들어줘.</div>
+      <div class="checklist">
+        <label><input type="checkbox"> 앱 화면이 미리보기로 열리나요?</label>
+        <label><input type="checkbox"> '다시돌리기'를 누르면 메뉴가 바뀌나요?</label>
+        <label><input type="checkbox"> 메뉴 추가 기능이 작동하나요?</label>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="step-title">2단계: 기능 추가하기</span>
+        <button class="copy-btn" onclick="copyText('p2', this)">프롬프트 복사</button>
+      </div>
+      <div class="prompt-box" id="p2">여기에 조건 선택 기능을 추가해 줘. 오늘 기분(피곤함/신남/우울함), 예산(1만원 이하/1~2만원/상관없음), 인원(혼밥/2~4명/단체)을 고르면 그에 맞는 메뉴를 추천하고, 추천 이유도 한 줄로 보여 줘.</div>
+      <div class="checklist">
+        <label><input type="checkbox"> 조건 버튼 세 줄이 생겼나요?</label>
+        <label><input type="checkbox"> 조건을 바꾸면 추천도 바뀌나요?</label>
+        <label><input type="checkbox"> 추천 이유가 한 줄로 나오나요?</label>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="step-title">3단계: 모바일 · 재미 수정하기</span>
+        <button class="copy-btn" onclick="copyText('p3', this)">프롬프트 복사</button>
+      </div>
+      <div class="prompt-box" id="p3">모바일 친화적으로 만들어줘. 스마트폰용 웹브라우저에 최적화되도록 개선해줘. 결과 이모지 나오는게 너무 초라해. 폭죽 팡팡 터지면서 오늘의 점심메뉴가 뜨도록 고쳐줘</div>
+      <div class="checklist">
+        <label><input type="checkbox"> 모바일 화면에 잘 적용되나요?</label>
+        <label><input type="checkbox"> 폭죽이 팡팡 터지나요?</label>
+        <label><input type="checkbox"> 오늘의 메뉴가 룰렛 가운데 뜨나요?</label>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>[저장 · 공유 및 짝꿍 활동 2분]</strong> 완성된 앱 화면을 확인한 뒤, 룰렛 카드 오른쪽의 <strong>공유 버튼</strong>을 눌러 접근 권한을 '나만 보기' → <strong>'링크가 있는 모든 사람'(공개 옵션)</strong>으로 바꿉니다. 링크를 복사해 메신저로 보내 휴대폰에서 열어 보고, 옆 교수님과 서로의 앱을 직접 써 보세요.
+    </div>
+  </section>
+
+  <!-- 2. 막혔을 때 쓰는 말 & 좋은 프롬프트 4요소 -->
+  <section>
+    <h2>2. 막혔을 때 쓰는 말 & 좋은 프롬프트의 4요소</h2>
+    <p style="font-size:0.93rem; margin-top:0;">실습 중 오류가 나거나 멈추면 코드를 찾지 말고 증상을 있는 그대로 말하면 AI가 고칩니다. 새 앱을 설계할 때는 아래 4요소를 포함하세요.</p>
+    <div class="grid-2">
+      <div class="info-card">
+        <h3>막혔을 때 상황별 해결 문장</h3>
+        <ul class="clean">
+          <li><strong>반응이 없을 때:</strong> "버튼을 눌러도 아무 반응이 없어. 고쳐 줘."</li>
+          <li><strong>되돌리고 싶을 때:</strong> "방금 전 버전으로 되돌려 줘."</li>
+          <li><strong>오류 화면이 뜰 때:</strong> 오류 화면을 캡처해서 대화창에 그대로 붙여 넣기</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>좋은 프롬프트의 4요소 (점심메뉴 앱 예시)</h3>
+        <ul class="clean">
+          <li><strong>① 누구를 위한:</strong> 점심을 고민하는 직장인</li>
+          <li><strong>② 무엇을 하는:</strong> 메뉴를 추천하는 앱</li>
+          <li><strong>③ 어떤 기능:</strong> 기분·예산·인원 조건 선택</li>
+          <li><strong>④ 어떤 모습:</strong> 깔끔하고 귀엽게, 파스텔톤, 폭죽 팡팡</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DentiCoach 실전 활용 -->
+  <section>
+    <h2>3. DentiCoach 실전 활용 및 촬영 · 수업 적용 가이드 (3부)</h2>
+    <p style="font-size:0.93rem; margin-top:0;">DentiCoach는 <strong>'판단에는 근거를, 연습에는 방향을 / 보이지 않는 것은 판단 보류 / 비공개·학생 자기주도 학습'</strong>을 원칙으로 하며, <strong>MP4 · MOV · WebM / 최대 80MB / 3분 이내</strong> 영상을 기준으로 분석합니다.</p>
+    <div class="grid-2">
+      <div class="info-card">
+        <h3>DentiCoach 사용 흐름 4단계 & 주요 메뉴</h3>
+        <ul class="clean">
+          <li><strong>01 영상·실습 정보:</strong> 실습 항목 선택 및 영상 업로드</li>
+          <li><strong>02 촬영 확인:</strong> 손·기구·치아가 잘 보이는지 먼저 점검</li>
+          <li><strong>03 AI 분석:</strong> 평가 기준별로 장면을 관찰·판정</li>
+          <li><strong>04 피드백·재도전:</strong> 다음 과제 확인 후 재촬영 비교</li>
+          <li><em>※ 메뉴: AI 피드백 받기 · 내 학습 기록 · 재촬영 비교 · 평가 기준 · 학습 자료</em></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>잘 보이는 영상 촬영 4원칙</h3>
+        <ul class="clean">
+          <li><strong>무엇을 담을까:</strong> 손 · 기구 작업부 · 덴티폼 치아가 한 화면에 들어오게</li>
+          <li><strong>어떻게 찍을까:</strong> 손끝 동작은 근접 고정 촬영, 술자 자세는 넓은 화면으로 따로</li>
+          <li><strong>조명과 각도:</strong> 그림자·역광 피하기, 매번 같은 위치·각도로 촬영</li>
+          <li><strong>AI로 촬영 점검:</strong> '촬영 확인' 단계에서 가려짐 여부 선점검</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>수업 전·중·후 적용 모델 (치면세마 실습 예시)</h3>
+        <ul class="clean">
+          <li><strong>수업 전:</strong> 평가 기준 사전 공개, 시범 영상으로 예습</li>
+          <li><strong>수업 중:</strong> 조별 촬영 → 즉시 AI 피드백, 교수는 보완 지도에 집중</li>
+          <li><strong>수업 후:</strong> 재촬영 비교 과제 제출, 학습 기록으로 성장 확인</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>다른 교과목으로 확장하기 (기준표만 교체)</h3>
+        <ul class="clean">
+          <li><strong>구강외과:</strong> 기구 세팅 트레이 (배치 순서·누락 기구·무균 영역)</li>
+          <li><strong>치과방사선:</strong> 필름 위치, 촬영 자세 (각도·위치)</li>
+          <li><strong>간호학:</strong> 손위생·활력징후·무균술 (단계 순서·누락 동작)</li>
+          <li><strong>응급구조/물리치료:</strong> 심폐소생술(손 위치·자세) / 도수 기법(자세 정렬)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 내 교과목용 실기 코칭 앱 설계 시트 -->
+  <section>
+    <h2>4. 내 교과목용 실기 코칭 앱 설계 시트 (현장 작성란)</h2>
+    <p style="font-size:0.93rem; margin-top:0;">아래 표를 채우면 4부 수행분석 실습과 다음 학기 수업용 앱의 프롬프트 초안이 바로 완성됩니다. 모호한 표현(예: "기구를 바르게 잡는다") 대신 <strong>관찰 가능한 동작 단위</strong>로 적어 주세요.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">설계 항목</th>
+          <th style="width:38%;">작성 가이드 및 치위생과 예시</th>
+          <th style="width:40%;">내 교과목 작성란 (직접 입력 가능)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>① 과목명 / 대상</strong></td>
+          <td>예) 치면세마실습 / 2학년</td>
+          <td><input type="text" placeholder="과목명과 학년을 입력하세요"></td>
+        </tr>
+        <tr>
+          <td><strong>② 실습 항목 (1개)</strong></td>
+          <td>예) 전치부 치면세마 및 변형 펜 잡기</td>
+          <td><input type="text" placeholder="실습 항목 1개를 입력하세요"></td>
+        </tr>
+        <tr>
+          <td><strong>③ 평가 기준 3~5개</strong><br><span style="font-size:0.82rem; color:#64748b;">(관찰 가능한 동작 단위)</span></td>
+          <td><strong>좋은 예:</strong> 엄지와 검지 끝이 기구 손잡이에 닿고, 중지 측면이 경부(Shank)에 위치한다.<br><strong>나쁜 예:</strong> "기구를 바르게 잡는다" (판단 불가)</td>
+          <td>
+            <textarea rows="5" placeholder="1. &#10;2. &#10;3. &#10;4. &#10;5. "></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>④ 촬영 범위 · 조건</strong></td>
+          <td>예) 손·기구 작업부·덴티폼 치아 한 화면 근접 고정 / 3분 이내 / 역광 피하기</td>
+          <td><input type="text" placeholder="촬영 범위와 조건을 입력하세요"></td>
+        </tr>
+        <tr>
+          <td><strong>⑤ 피드백 형식</strong></td>
+          <td>예) 수행·미흡·판단 보류 3단계 + 근거 시각 + 잘한 점·개선할 점·다음 과제 각 1개</td>
+          <td><input type="text" placeholder="원하는 피드백 형식을 입력하세요"></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. 수행분석 미니 실습 & 수업 적용 4대 원칙 -->
+  <section>
+    <h2>5. 수행분석 미니 실습 & 수업 적용 4대 원칙 (4부)</h2>
+    <div class="prompt-card">
+      <div class="prompt-header">
+        <span class="step-title">[4부 미니 실습 ChatGPT 수행분석 프롬프트] (실습 영상 또는 장면 캡처 첨부 후 입력)</span>
+        <button class="copy-btn" onclick="copyText('p4', this)">프롬프트 복사</button>
+      </div>
+      <div class="prompt-box" id="p4">너는 [과목명] 실기 지도 교수야. 아래 평가 기준에 따라 첨부한 실습 영상(또는 장면 캡처)을 분석해 줘.
+• 각 항목을 '수행 / 미흡 / 판단 보류' 중 하나로 판정하고, 근거가 된 장면의 시간을 적어 줘.
+• 화면에서 확인할 수 없는 항목은 추측하지 말고 '판단 보류'로 해 줘.
+• 마지막에 잘한 점 1개(예: 00:12 손고정 안정적), 개선할 점 1개(예: 00:41 작업각 과다), 다음 연습 과제 1개를 학생에게 말하듯 적어 줘.
+[위 설계 시트의 ③ 평가 기준 3~5개 붙여넣기]</div>
+    </div>
+
+    <div class="principles">
+      <div class="principle-card">
+        <strong>① 확신도 ≠ 검증된 정확도</strong>
+        AI가 스스로 표시하는 확신도는 검증된 정확도와 다릅니다. 교수의 검토가 필수입니다.
+      </div>
+      <div class="principle-card">
+        <strong>② 판정 정확도 별도 검증</strong>
+        개선용·검증용 영상을 학생 단위로 분리하고, 다른 촬영 환경에서도 확인합니다.
+      </div>
+      <div class="principle-card">
+        <strong>③ 개인정보 보호</strong>
+        학생 사전 동의, 얼굴 노출 최소화, 비공개 저장소 보관을 원칙으로 합니다.
+      </div>
+      <div class="principle-card">
+        <strong>④ 형성평가부터 시작</strong>
+        성적에 바로 쓰지 말고, 자기주도 연습용 형성평가로 먼저 적용합니다.
+      </div>
+    </div>
+
+    <div class="tip-box" style="background:#eff6ff; border-color:#93c5fd; margin-top:16px;">
+      <strong>[오늘의 세 문장 & 다음 단계 제안]</strong><br>
+      1. AI는 채점자가 아니라 연습 파트너다. &nbsp;|&nbsp; 2. 코딩이 아니라 '무엇을 원하는지 말하는 능력'이 필요하다. &nbsp;|&nbsp; 3. 좋은 루브릭과 잘 찍은 영상이 좋은 피드백을 만든다.<br>
+      → 다음 학기 실습 항목 하나를 골라 위 설계 시트를 채우고, 교내 공동 사례 개발 및 후속 워크숍에서 함께 공유해 보세요. (시작이 반입니다.)
+    </div>
+  </section>
+
+  <footer>
+    경남정보대학교 치위생과 김지영 · 전임교수 대상 교수법 특강 실습용 핸드아웃
+  </footer>
+</div>
+
+<script>
+function copyText(elementId, btn) {
+  const text = document.getElementById(elementId).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.innerText;
+    btn.innerText = '복사 완료!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerText = original;
+      btn.classList.remove('copied');
+    }, 1800);
+  });
+}
+</script>
+</body>
+</html>
